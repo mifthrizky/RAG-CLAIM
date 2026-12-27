@@ -304,7 +304,7 @@ RAG-CLAIM/
 
 ## ◈ Credits & License
 
-Created by **Miftah8**.
+Created by [**Miftah Rizky**](https://github.com/mifthrizky).
 
 Built with [`intfloat/multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small), `openai/gpt-oss-20b` via [Groq](https://groq.com/), [LangChain](https://www.langchain.com/), [Pinecone](https://www.pinecone.io/), [FastAPI](https://fastapi.tiangolo.com/), [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), and [Lucide](https://lucide.dev/).
 
