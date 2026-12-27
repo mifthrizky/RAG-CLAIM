@@ -1,0 +1,208 @@
+{
+  "app": {
+    "title": "RAG-Claim",
+    "subtitle": "Preliminary motorcycle warranty claim check",
+    "mockBadge": "DUMMY",
+    "skipToResult": "Skip to result"
+  },
+  "language": {
+    "label": "Select display language",
+    "id": "ID",
+    "en": "EN"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "guide": {
+    "openButton": "Information and how to use",
+    "close": "Close guide",
+    "eyebrow": "WORKSHOP BRIEF",
+    "titlePrefix": "How to use",
+    "subtitle": "Fast preliminary warranty check backed by limit math and cited policy clauses.",
+    "diagram1Spec": "Matic / 10k km",
+    "diagram1Query": "\"Engine noise...\"",
+    "diagram1Verdict": "Covered",
+    "diagram1Clause": "[1] KG-4.1",
+    "diagram2Outer": "Outer: KM",
+    "diagram2Inner": "Inner: Age",
+    "diagram2Safety": "Priority: Brake / Fuel / Wiring",
+    "step1Code": "01",
+    "step1Title": "Enter motorcycle specs",
+    "step1Desc": "Set category, odometer, purchase date (optional), last service, and modifications on the left rail.",
+    "step2Code": "02",
+    "step2Title": "Write symptoms in the dock",
+    "step2Desc": "Type at least 10 characters in the bottom composer, then press Check warranty or Ctrl+Enter.",
+    "note1Label": "Preliminary estimate",
+    "note1Body": "Final claim determination always remains subject to physical technician inspection.",
+    "step3Code": "03",
+    "step3Title": "Read limit rings & citations",
+    "step3Desc": "Outer ring tracks KM, inner ring tracks age. Click chips like [1] to expand the original Indonesian clause.",
+    "step4Code": "04",
+    "step4Title": "Act on safety banners first",
+    "step4Desc": "Brake, fuel leak, or electrical burn symptoms always pin a top safety alert regardless of status.",
+    "note2Label": "Core rule",
+    "note2Body": "Coverage ends when age or mileage hits first. Periodic service every 4 mo / 4,000 km applies to engine only.",
+    "pageCounter": "{{current}} / {{total}}",
+    "pagesLabel": "Guide pages",
+    "pageDotLabel": "Go to page {{page}}",
+    "back": "Back",
+    "next": "Next",
+    "done": "Start check"
+  },
+  "form": {
+    "heading": "Vehicle Specs",
+    "category": "Category",
+    "categories": {
+      "matic": "Matic",
+      "bebek": "Bebek",
+      "sport": "Sport"
+    },
+    "purchaseDate": "Purchase date",
+    "purchaseDateOptional": "Leave blank if unknown",
+    "odometerKm": "Odometer (km)",
+    "odometerPlaceholder": "10000",
+    "lastServiceSection": "Last service",
+    "lastServiceHint": "Per service booklet or last receipt",
+    "neverServiced": "Never serviced",
+    "lastServiceDate": "Service date",
+    "lastServiceKm": "Service km",
+    "lastServiceKmPlaceholder": "8000",
+    "hasModification": "Modifications or aftermarket parts",
+    "modificationNote": "Modification note",
+    "modificationNotePlaceholder": "Example: auxiliary lamps or aftermarket exhaust",
+    "complaint": "Complaint",
+    "complaintPlaceholder": "Describe the motorcycle symptoms observed in the workshop (min. 10 characters)...",
+    "charCount": "{{count}}/{{max}}",
+    "submit": "Check warranty",
+    "submitting": "Checking...",
+    "shortcutHint": "Ctrl+Enter",
+    "dirtyNotice": "Inputs changed, check again",
+    "specReferenceTitle": "Warranty limit reference",
+    "specNoDate": "No purchase date",
+    "specNoOdo": "Odometer empty",
+    "specNoService": "Never serviced",
+    "specModified": "Modified"
+  },
+  "validation": {
+    "purchaseDateInvalid": "Purchase date format is invalid.",
+    "purchaseDateFuture": "Purchase date cannot be in the future.",
+    "odometerRequired": "Odometer reading is required.",
+    "odometerRange": "Enter a whole number from 0 to 999,999 km.",
+    "lastServiceDateRequired": "Last service date is required.",
+    "lastServiceDateInvalid": "Last service date format is invalid.",
+    "lastServiceDateFuture": "Last service date cannot be in the future.",
+    "lastServiceBeforePurchase": "Service date precedes purchase date.",
+    "lastServiceKmRequired": "Last service km is required.",
+    "lastServiceKmRange": "Enter a whole number from 0 to 999,999.",
+    "lastServiceKmExceedsOdometer": "Service km exceeds current odometer.",
+    "modificationNoteMax": "Modification note cannot exceed 300 characters.",
+    "complaintMin": "Enter at least 10 characters so the engine can match policy clauses.",
+    "complaintMax": "Complaint cannot exceed 1,000 characters."
+  },
+  "states": {
+    "idleEyebrow": "WARRANTY DIAGNOSTIC CONSOLE",
+    "idleTitle": "Check warranty eligibility from workshop symptoms.",
+    "idleDescription": "Fill in the motorcycle details, then press Check warranty.",
+    "idleNote": "Output is a preliminary estimate grounded in warranty rules. Final determination follows technician inspection.",
+    "pipelineStep1Code": "01",
+    "pipelineStep1Title": "Compute limits",
+    "pipelineStep1Desc": "Age, odometer, and service interval",
+    "pipelineStep2Code": "02",
+    "pipelineStep2Title": "Retrieve clauses",
+    "pipelineStep2Desc": "Matched KG, FAQ, and PP policy rules",
+    "pipelineStep3Code": "03",
+    "pipelineStep3Title": "Verify guardrails",
+    "pipelineStep3Desc": "Safety flags and deterministic checks",
+    "loading": "Checking rules…",
+    "loadingHint": "Calculating warranty limits, service status, and retrieving policy clauses.",
+    "retry": "Try again"
+  },
+  "status": {
+    "queryEyebrow": "Assessed complaint",
+    "LIKELY_COVERED": "Likely Covered",
+    "LIKELY_NOT_COVERED": "Likely Not Covered",
+    "NEEDS_CHECK": "Needs Technician Check",
+    "preliminaryNote": "Preliminary estimate. Final determination remains subject to physical technician inspection.",
+    "componentLabel": "Component",
+    "componentUnidentified": "Component unspecified",
+    "correctedBadge": "Guardrail override",
+    "languageMismatch": "The explanation and next steps below remain in {{submittedLang}} from your last check. Press Check warranty again to refresh in English.",
+    "citationsLabel": "Cited clauses",
+    "langName": {
+      "id": "Indonesian",
+      "en": "English"
+    }
+  },
+  "components": {
+    "engine": "Engine",
+    "electrical": "Electrical",
+    "frame": "Frame",
+    "battery": "Battery"
+  },
+  "correction": {
+    "WARRANTY_EXPIRED": "Based on a preliminary estimate from the data entered, the age or mileage limit for this component has passed, so it is likely not covered. Review the referenced clauses below and confirm with a technician if needed.",
+    "SERVICE_OVERDUE": "Based on a preliminary estimate, the periodic service interval (every 4 months or 4,000 km) has been exceeded, which voids engine warranty eligibility. Verify the service booklet with a technician.",
+    "INCOMPLETE_DATA": "Purchase date or service history is incomplete, so active coverage for this component cannot be confirmed yet. Check the service booklet and proceed with technician inspection.",
+    "MODIFICATION": "Vehicle modifications were reported. A technician must inspect directly to assess whether the modification relates to the reported symptom.",
+    "NO_BASIS": "The reported complaint does not match a clear component or policy clause yet. Direct physical inspection by a technician is required."
+  },
+  "safety": {
+    "heading": "Safety Warning",
+    "subheading": "Prioritize safety inspection before allowing the motorcycle to be ridden.",
+    "BRAKE": "Potential brake hazard detected. Do not allow the motorcycle to be ridden until a technician inspects the braking system.",
+    "FUEL_LEAK": "Potential fuel leak detected. Keep the motorcycle away from heat or sparks and inspect fuel lines immediately.",
+    "ELECTRICAL_BURN": "Potential electrical burn, scorching odor, or short circuit detected. Switch off ignition, disconnect the battery if safe, and inspect the wiring immediately."
+  },
+  "timeline": {
+    "heading": "Warranty & Service Telemetry",
+    "checkedOn": "As of {{date}}",
+    "ageLabel": "Age",
+    "kmLabel": "Odometer",
+    "serviceLabel": "Periodic service",
+    "expiresOn": "expires {{date}}",
+    "expiredOn": "expired {{date}}",
+    "kmLimit": "{{current}} / {{limit}} km",
+    "kmExceeded": "{{current}} / {{limit}} km (exceeded)",
+    "remainingKm": "{{remaining}} km left",
+    "overByKm": "{{over}} km over",
+    "remainingMonths": "{{count}} mo left",
+    "remainingDays": "{{count}} d left",
+    "lastDay": "Final day",
+    "unknownAge": "Purchase date omitted, so the age limit cannot be calculated yet.",
+    "unknownAgeShort": "No purchase date",
+    "unknownAgeBanner": "Purchase date was omitted. Age limits across all components will calculate once a purchase date is entered.",
+    "unknownAgeHint": "Missing data (purchase date)",
+    "unknownServiceHint": "Missing data (purchase date & service omitted)",
+    "ringLegend": "Outer: KM, Inner: Age",
+    "warrantyState": {
+      "ACTIVE": "Active",
+      "EXPIRED": "Expired",
+      "UNKNOWN": "Missing data"
+    },
+    "serviceState": {
+      "OK": "OK",
+      "OVERDUE": "Overdue",
+      "UNKNOWN": "Missing data"
+    },
+    "serviceRuleNote": "Every 4 mos / 4,000 km (engine only)",
+    "otherComponents": "Other components",
+    "allComponentsNote": "No single component matched. Showing warranty limits across all components."
+  },
+  "nextSteps": {
+    "heading": "Next Steps"
+  },
+  "clauses": {
+    "heading": "Referenced Clauses",
+    "indonesianBadge": "Indonesian original",
+    "expand": "Expand clause {{code}}",
+    "collapse": "Collapse clause {{code}}",
+    "empty": "No referenced clauses available."
+  },
+  "errors": {
+    "heading": "Assessment could not be completed",
+    "INVALID_INPUT": "Some submitted fields failed validation. Review your inputs and try again.",
+    "QUOTA_EXHAUSTED": "The daily assessment quota is exhausted. Try again after quota reset or verify manually with a technician.",
+    "SERVICE_UNAVAILABLE": "The assessment service is temporarily unavailable. Try submitting again shortly."
+  }
+}

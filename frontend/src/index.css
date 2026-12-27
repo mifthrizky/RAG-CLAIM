@@ -1,0 +1,394 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* Eye-Friendly Matte Light Theme (Low-Glare Slate Paper, zero pure #FFFFFF) */
+:root {
+  --background: #E5E8EF;
+  --foreground: #141E33;
+  --card: #EDEFF4;
+  --card-foreground: #141E33;
+  --popover: #EDEFF4;
+  --popover-foreground: #141E33;
+  --primary: #2563EB;
+  --primary-foreground: #F4F7FC;
+  --secondary: #D8DEE9;
+  --secondary-foreground: #141E33;
+  --muted: #DCE1EB;
+  --muted-foreground: #4B5973;
+  --accent: #D2DAE8;
+  --accent-foreground: #141E33;
+  --border: #C2CBDB;
+  --input: #B7C2D5;
+  --ring: #0377B5;
+  --success: #0C855A;
+  --warning: #A66A08;
+  --destructive: #C92A47;
+  --chart-1: #0377B5;
+  --chart-2: #2563EB;
+  --chart-3: #6D3AD6;
+  --chart-4: #0C855A;
+  --chart-5: #A66A08;
+  --radius: 0.5rem;
+
+  --surface-recessed: #E0E4ED;
+  --surface-rail: #DCE1EA;
+  --surface-dock: #EFF1F6;
+  --surface-outer: #DDE2EC;
+  --hatch-line: rgba(20, 30, 51, 0.055);
+  --track-bg: #CDD5E3;
+  --grid-dot: rgba(20, 30, 51, 0.11);
+  --scrollbar-thumb: rgba(100, 118, 152, 0.48);
+  --scrollbar-thumb-hover: rgba(37, 99, 235, 0.58);
+  --unknown-stripe-a: rgba(75, 89, 115, 0.18);
+  --unknown-stripe-b: rgba(75, 89, 115, 0.06);
+  --shadow-dock:
+    0 10px 24px -14px rgba(15, 26, 51, 0.18),
+    0 1px 2px rgba(15, 26, 51, 0.06);
+  --shadow-dock-focus:
+    0 12px 26px -14px rgba(3, 119, 181, 0.22),
+    0 0 0 2px rgba(3, 119, 181, 0.18);
+  --shadow-elevated:
+    0 4px 12px -8px rgba(15, 26, 51, 0.12),
+    0 1px 2px rgba(15, 26, 51, 0.05);
+  --shadow-well: inset 0 1px 2px rgba(15, 26, 51, 0.07);
+  --cta-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 6px -2px rgba(37, 99, 235, 0.32);
+  --cta-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 10px -4px rgba(37, 99, 235, 0.4);
+  --ambient-cool: rgba(3, 119, 181, 0.04);
+  --ambient-warm: rgba(166, 106, 8, 0.035);
+  --grain-opacity: 0.022;
+}
+
+/* Midnight Dark Theme */
+.dark {
+  --background: #0B1326;
+  --foreground: #EEF2FB;
+  --card: #121D36;
+  --card-foreground: #EEF2FB;
+  --popover: #121D36;
+  --popover-foreground: #EEF2FB;
+  --primary: #2563EB;
+  --primary-foreground: #EEF2FB;
+  --secondary: #172442;
+  --secondary-foreground: #EEF2FB;
+  --muted: #14203B;
+  --muted-foreground: #A3AFCB;
+  --accent: #1B2B4E;
+  --accent-foreground: #EEF2FB;
+  --border: #2A3A61;
+  --input: #2A3A61;
+  --ring: #5BD0EC;
+  --success: #2EBD85;
+  --warning: #F0B429;
+  --destructive: #F0647A;
+  --chart-1: #5BD0EC;
+  --chart-2: #60A5FA;
+  --chart-3: #A78BFA;
+  --chart-4: #2EBD85;
+  --chart-5: #F0B429;
+
+  --surface-recessed: #080F20;
+  --surface-rail: #0E172E;
+  --surface-dock: #121D36;
+  --surface-outer: #080E1E;
+  --hatch-line: rgba(163, 175, 203, 0.058);
+  --track-bg: #0A1124;
+  --grid-dot: rgba(163, 175, 203, 0.13);
+  --scrollbar-thumb: rgba(42, 58, 97, 0.85);
+  --scrollbar-thumb-hover: rgba(91, 208, 236, 0.55);
+  --unknown-stripe-a: rgba(163, 175, 203, 0.16);
+  --unknown-stripe-b: rgba(163, 175, 203, 0.05);
+  --shadow-dock:
+    0 16px 36px -18px rgba(3, 7, 18, 0.88),
+    inset 0 1px 0 rgba(238, 242, 251, 0.06);
+  --shadow-dock-focus:
+    0 18px 38px -18px rgba(3, 7, 18, 0.92),
+    0 0 0 1px rgba(91, 208, 236, 0.25),
+    inset 0 1px 0 rgba(91, 208, 236, 0.14);
+  --shadow-elevated:
+    0 10px 24px -16px rgba(3, 7, 18, 0.78),
+    inset 0 1px 0 rgba(238, 242, 251, 0.05);
+  --shadow-well: inset 0 1px 2px rgba(2, 6, 16, 0.6);
+  --cta-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2px 8px -3px rgba(37, 99, 235, 0.45);
+  --cta-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 12px -4px rgba(37, 99, 235, 0.5);
+  --ambient-cool: rgba(91, 208, 236, 0.045);
+  --ambient-warm: rgba(240, 180, 41, 0.032);
+  --grain-opacity: 0.026;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border outline-ring/70;
+  }
+
+  /* Restrained whisper-quiet dual-temperature ambient lighting */
+  body {
+    @apply bg-background text-foreground antialiased min-h-dvh;
+    background-image:
+      radial-gradient(ellipse 55% 36% at 72% -8%, var(--ambient-cool), transparent 70%),
+      radial-gradient(ellipse 42% 32% at 10% 104%, var(--ambient-warm), transparent 68%);
+  }
+}
+
+/* Disable inner CSS color transitions only during View Transition snapshot capture */
+html.theme-animating *,
+html.theme-animating *::before,
+html.theme-animating *::after {
+  transition: none !important;
+}
+
+/* Silky GPU-composited circular wave takeover for Dark <-> Light View Transitions */
+::view-transition-group(root) {
+  animation-duration: 0s;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  will-change: clip-path;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Whisper-thin 1px accent sightline across top edge */
+.top-spectrum-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--ring) 42%, transparent) 28%,
+    color-mix(in srgb, var(--primary) 55%, transparent) 52%,
+    color-mix(in srgb, var(--warning) 42%, transparent) 74%,
+    transparent 100%
+  );
+}
+
+/* 45-degree architectural diagonal hairline hatching for outer gutters */
+.outer-hatch-backdrop {
+  background-color: var(--surface-outer);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 9px,
+    var(--hatch-line) 9px,
+    var(--hatch-line) 10px
+  );
+}
+
+/* Radial fade mask for the technical calibration watermark in the idle RAG stage */
+.watermark-fade-mask {
+  mask-image: radial-gradient(circle at 76% 24%, black 12%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 76% 24%, black 12%, transparent 72%);
+}
+
+/* Subtle engineering dot grid behind the RAG idle stage */
+.rag-blueprint-grid {
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 78% 70% at 50% 42%, black 15%, transparent 100%);
+}
+
+/* Subtle fixed film-grain texture */
+.rag-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+}
+
+/* Sleek internal scrollbars for desktop split panes */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* Recessed input well */
+.input-well {
+  background-color: var(--surface-recessed);
+  box-shadow: var(--shadow-well);
+}
+
+/* Clean, restrained primary button with thin top highlight and subtle hover lift */
+.cta-illuminated {
+  background-color: var(--primary);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  box-shadow: var(--cta-shadow);
+}
+
+.cta-illuminated:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--primary) 90%, #ffffff 10%);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  box-shadow: var(--cta-shadow-hover);
+}
+
+/* Elevated RAG prompt dock */
+.dock-surface {
+  background-color: var(--surface-dock);
+  box-shadow: var(--shadow-dock);
+}
+
+.dock-surface:focus-within {
+  box-shadow: var(--shadow-dock-focus);
+}
+
+.panel-elevation {
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Hatched neutral stripe for UNKNOWN warranty bars */
+.unknown-stripe-bar {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--unknown-stripe-a),
+    var(--unknown-stripe-a) 5px,
+    var(--unknown-stripe-b) 5px,
+    var(--unknown-stripe-b) 10px
+  );
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.loading-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--foreground) 46%,
+    var(--ring) 54%,
+    var(--muted-foreground) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 2.1s linear infinite;
+}
+
+@keyframes fade-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stage-in {
+  animation: fade-up-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .loading-shimmer-text {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--foreground);
+  }
+}

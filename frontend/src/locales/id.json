@@ -1,0 +1,208 @@
+{
+  "app": {
+    "title": "RAG-Claim",
+    "subtitle": "Cek awal kelayakan klaim garansi motor",
+    "mockBadge": "DUMMY",
+    "skipToResult": "Lompat ke hasil"
+  },
+  "language": {
+    "label": "Pilih bahasa tampilan",
+    "id": "ID",
+    "en": "EN"
+  },
+  "theme": {
+    "toLight": "Beralih ke mode terang",
+    "toDark": "Beralih ke mode gelap"
+  },
+  "guide": {
+    "openButton": "Informasi dan cara pakai",
+    "close": "Tutup panduan",
+    "eyebrow": "PANDUAN BENGKEL",
+    "titlePrefix": "Cara pakai",
+    "subtitle": "Cek cepat perkiraan garansi motor berbasis hitungan batas dan pasal resmi.",
+    "diagram1Spec": "Matic / 10k km",
+    "diagram1Query": "\"Mesin kasar...\"",
+    "diagram1Verdict": "Ditanggung",
+    "diagram1Clause": "[1] KG-4.1",
+    "diagram2Outer": "Luar: KM",
+    "diagram2Inner": "Dalam: Umur",
+    "diagram2Safety": "Prioritas: Rem / BBM / Kabel",
+    "step1Code": "01",
+    "step1Title": "Lengkapi parameter motor",
+    "step1Desc": "Isi kategori, odometer, tanggal beli (opsional), servis terakhir, dan status modifikasi di panel kiri.",
+    "step2Code": "02",
+    "step2Title": "Tulis keluhan di konsol bawah",
+    "step2Desc": "Ketik gejala minimal 10 karakter lalu tekan Cek garansi atau Ctrl+Enter.",
+    "note1Label": "Perkiraan awal",
+    "note1Body": "Keputusan akhir klaim tetap ditentukan setelah pemeriksaan fisik oleh teknisi bengkel.",
+    "step3Code": "03",
+    "step3Title": "Periksa cincin batas & sitasi",
+    "step3Desc": "Cincin luar memantau KM, cincin dalam memantau umur. Klik chip [1] untuk membuka pasal asli bahasa Indonesia.",
+    "step4Code": "04",
+    "step4Title": "Utamakan banner keselamatan",
+    "step4Desc": "Keluhan rem, kebocoran bensin, atau kabel terbakar selalu memunculkan peringatan paling atas.",
+    "note2Label": "Aturan inti",
+    "note2Body": "Garansi berakhir saat batas umur atau km tercapai lebih dulu. Servis tiap 4 bln / 4.000 km khusus mesin.",
+    "pageCounter": "{{current}} / {{total}}",
+    "pagesLabel": "Halaman panduan",
+    "pageDotLabel": "Buka halaman {{page}}",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "done": "Mulai cek"
+  },
+  "form": {
+    "heading": "Parameter Motor",
+    "category": "Kategori",
+    "categories": {
+      "matic": "Matic",
+      "bebek": "Bebek",
+      "sport": "Sport"
+    },
+    "purchaseDate": "Tanggal beli",
+    "purchaseDateOptional": "Kosongkan bila belum diketahui",
+    "odometerKm": "Odometer (km)",
+    "odometerPlaceholder": "10000",
+    "lastServiceSection": "Servis terakhir",
+    "lastServiceHint": "Sesuai buku servis atau nota terakhir",
+    "neverServiced": "Belum pernah servis",
+    "lastServiceDate": "Tanggal servis",
+    "lastServiceKm": "KM servis",
+    "lastServiceKmPlaceholder": "8000",
+    "hasModification": "Ada modifikasi atau aksesori non-standar",
+    "modificationNote": "Catatan modifikasi",
+    "modificationNotePlaceholder": "Contoh: lampu tambahan atau knalpot aftermarket",
+    "complaint": "Keluhan motor",
+    "complaintPlaceholder": "Tulis gejala keluhan yang Anda temukan pada motor (min. 10 karakter)...",
+    "charCount": "{{count}}/{{max}}",
+    "submit": "Cek garansi",
+    "submitting": "Memeriksa...",
+    "shortcutHint": "Ctrl+Enter",
+    "dirtyNotice": "Data berubah, cek ulang",
+    "specReferenceTitle": "Acuan batas garansi",
+    "specNoDate": "Tgl beli kosong",
+    "specNoOdo": "KM belum diisi",
+    "specNoService": "Belum servis",
+    "specModified": "Modifikasi"
+  },
+  "validation": {
+    "purchaseDateInvalid": "Format tanggal beli tidak valid.",
+    "purchaseDateFuture": "Tanggal beli tidak boleh di masa depan.",
+    "odometerRequired": "Odometer wajib diisi.",
+    "odometerRange": "Isi angka bulat 0 sampai 999.999 km.",
+    "lastServiceDateRequired": "Tanggal servis terakhir wajib diisi.",
+    "lastServiceDateInvalid": "Format tanggal servis tidak valid.",
+    "lastServiceDateFuture": "Tanggal servis tidak boleh di masa depan.",
+    "lastServiceBeforePurchase": "Tanggal servis mendahului tanggal beli.",
+    "lastServiceKmRequired": "KM servis wajib diisi.",
+    "lastServiceKmRange": "Isi angka bulat 0 sampai 999.999.",
+    "lastServiceKmExceedsOdometer": "KM servis melebihi odometer saat ini.",
+    "modificationNoteMax": "Catatan modifikasi maksimal 300 karakter.",
+    "complaintMin": "Tulis keluhan minimal 10 karakter agar sistem dapat menelusuri pasal.",
+    "complaintMax": "Keluhan maksimal 1.000 karakter."
+  },
+  "states": {
+    "idleEyebrow": "KONSOL ANALISIS GARANSI",
+    "idleTitle": "Periksa kelayakan garansi dari keluhan bengkel.",
+    "idleDescription": "Isi data motor, lalu tekan Cek garansi.",
+    "idleNote": "Hasil bersifat perkiraan awal berbasis pasal garansi. Keputusan akhir tetap setelah pemeriksaan teknisi.",
+    "pipelineStep1Code": "01",
+    "pipelineStep1Title": "Hitung batas",
+    "pipelineStep1Desc": "Umur, odometer, dan jeda servis berkala",
+    "pipelineStep2Code": "02",
+    "pipelineStep2Title": "Ambil pasal",
+    "pipelineStep2Desc": "Rujukan aturan KG, FAQ, dan prosedur PP",
+    "pipelineStep3Code": "03",
+    "pipelineStep3Title": "Verifikasi guardrail",
+    "pipelineStep3Desc": "Cek keselamatan dan koreksi fakta hitungan",
+    "loading": "Memeriksa aturan…",
+    "loadingHint": "Menghitung masa garansi, status servis, dan mengambil pasal rujukan.",
+    "retry": "Coba lagi"
+  },
+  "status": {
+    "queryEyebrow": "Keluhan yang diperiksa",
+    "LIKELY_COVERED": "Kemungkinan Ditanggung",
+    "LIKELY_NOT_COVERED": "Kemungkinan Tidak Ditanggung",
+    "NEEDS_CHECK": "Perlu Dicek Teknisi",
+    "preliminaryNote": "Perkiraan awal. Keputusan akhir tetap setelah pemeriksaan fisik oleh teknisi.",
+    "componentLabel": "Komponen",
+    "componentUnidentified": "Komponen belum spesifik",
+    "correctedBadge": "Koreksi guardrail",
+    "languageMismatch": "Penjelasan dan langkah berikut masih memakai bahasa {{submittedLang}} dari pemeriksaan terakhir. Tekan Cek garansi lagi untuk memperbarui bahasa.",
+    "citationsLabel": "Sitasi pasal",
+    "langName": {
+      "id": "Indonesia",
+      "en": "Inggris"
+    }
+  },
+  "components": {
+    "engine": "Mesin",
+    "electrical": "Kelistrikan",
+    "frame": "Rangka",
+    "battery": "Baterai (Aki)"
+  },
+  "correction": {
+    "WARRANTY_EXPIRED": "Berdasarkan perkiraan awal dari data yang Anda masukkan, batas umur atau kilometer garansi komponen ini sudah terlewati sehingga kemungkinan tidak ditanggung. Anda dapat memeriksa pasal rujukan di bawah dan memastikan kembali bersama teknisi.",
+    "SERVICE_OVERDUE": "Berdasarkan perkiraan awal, jeda servis berkala (tiap 4 bulan atau 4.000 km) sudah terlewat sehingga garansi komponen mesin kemungkinan tidak berlaku. Periksa kembali catatan buku servis Anda bersama teknisi.",
+    "INCOMPLETE_DATA": "Data tanggal beli atau riwayat servis yang Anda masukkan belum lengkap untuk memastikan masa aktif garansi komponen ini. Periksa buku servis dan lanjutkan inspeksi fisik bersama teknisi.",
+    "MODIFICATION": "Anda mencatat adanya modifikasi pada kendaraan. Teknisi perlu memeriksa langsung apakah modifikasi tersebut berkaitan dengan keluhan yang dilaporkan.",
+    "NO_BASIS": "Keluhan yang Anda tulis belum menunjuk komponen atau pasal rujukan yang pasti. Teknisi perlu memeriksa kendaraan secara langsung untuk menilai kelayakan klaim."
+  },
+  "safety": {
+    "heading": "Peringatan Keselamatan",
+    "subheading": "Tangani pemeriksaan keselamatan terlebih dahulu sebelum motor dipakai kembali.",
+    "BRAKE": "Terdeteksi indikasi gangguan sistem rem. Pastikan motor tidak dikendarai sebelum teknisi memeriksa sistem pengereman.",
+    "FUEL_LEAK": "Terdeteksi indikasi kebocoran bahan bakar. Jauhkan motor dari sumber panas atau percikan api dan periksa jalur bahan bakar segera.",
+    "ELECTRICAL_BURN": "Terdeteksi indikasi kabel terbakar, bau hangus, atau korsleting. Matikan kunci kontak, lepas aki bila aman, dan periksa jalur kelistrikan segera."
+  },
+  "timeline": {
+    "heading": "Batas Garansi & Servis",
+    "checkedOn": "Per {{date}}",
+    "ageLabel": "Umur",
+    "kmLabel": "Odometer",
+    "serviceLabel": "Servis berkala",
+    "expiresOn": "berakhir {{date}}",
+    "expiredOn": "lewat {{date}}",
+    "kmLimit": "{{current}} / {{limit}} km",
+    "kmExceeded": "{{current}} / {{limit}} km (lewat)",
+    "remainingKm": "Sisa {{remaining}} km",
+    "overByKm": "Lewat {{over}} km",
+    "remainingMonths": "Sisa {{count}} bln",
+    "remainingDays": "Sisa {{count}} hr",
+    "lastDay": "Hari terakhir",
+    "unknownAge": "Tanggal beli belum diisi sehingga batas umur belum dapat dihitung.",
+    "unknownAgeShort": "Tgl beli kosong",
+    "unknownAgeBanner": "Tanggal pembelian belum diisi. Batas umur seluruh komponen baru dapat dihitung setelah tanggal beli dilengkapi.",
+    "unknownAgeHint": "Data kurang (tanggal beli)",
+    "unknownServiceHint": "Data kurang (tanggal beli & servis kosong)",
+    "ringLegend": "Luar: KM, Dalam: Umur",
+    "warrantyState": {
+      "ACTIVE": "Aktif",
+      "EXPIRED": "Berakhir",
+      "UNKNOWN": "Data kurang"
+    },
+    "serviceState": {
+      "OK": "OK",
+      "OVERDUE": "Terlewat",
+      "UNKNOWN": "Data kurang"
+    },
+    "serviceRuleNote": "Wajib tiap 4 bln / 4.000 km (memengaruhi mesin)",
+    "otherComponents": "Komponen lain",
+    "allComponentsNote": "Komponen belum spesifik. Berikut batas garansi seluruh komponen."
+  },
+  "nextSteps": {
+    "heading": "Langkah Selanjutnya"
+  },
+  "clauses": {
+    "heading": "Pasal yang Dipakai",
+    "indonesianBadge": "Bahasa Indonesia",
+    "expand": "Buka isi pasal {{code}}",
+    "collapse": "Tutup isi pasal {{code}}",
+    "empty": "Belum ada pasal rujukan."
+  },
+  "errors": {
+    "heading": "Pemeriksaan belum dapat diselesaikan",
+    "INVALID_INPUT": "Beberapa data yang Anda kirim belum sesuai ketentuan. Periksa kembali isian lalu coba lagi.",
+    "QUOTA_EXHAUSTED": "Kuota harian layanan pemeriksaan sudah habis. Coba lagi setelah kuota diperbarui atau lanjutkan verifikasi manual bersama teknisi.",
+    "SERVICE_UNAVAILABLE": "Layanan pemeriksaan sedang mengalami gangguan sementara. Anda dapat mencoba mengirim ulang beberapa saat lagi."
+  }
+}
